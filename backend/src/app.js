@@ -1,7 +1,11 @@
 const express = require('express');
 const cors = require('cors');
-const authRoutes = require('./modules/auth/auth.routes');
 const ApiResponse = require('./utils/apiResponse');
+
+const authRoutes = require('./modules/auth/auth.routes');
+const permissionsRoutes = require('./modules/permissions/permissions.routes');
+const rolesRoutes = require('./modules/roles/roles.routes');
+const usersRoutes = require('./modules/users/users.routes');
 
 const app = express();
 
@@ -14,8 +18,11 @@ app.get('/health', (req, res) => {
   return ApiResponse.success(res, { status: 'OK' }, 'SFBMS API is running');
 });
 
-// Mount Auth Routes
+// Mount API Routes (404 Handler se HAMESHA upar)
 app.use('/api/v1/auth', authRoutes);
+app.use('/api/v1/permissions', permissionsRoutes);
+app.use('/api/v1/roles', rolesRoutes);
+app.use('/api/v1/users', usersRoutes);
 
 // 404 Handler
 app.use((req, res) => {
