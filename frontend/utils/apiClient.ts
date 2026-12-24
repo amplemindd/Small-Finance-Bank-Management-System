@@ -1,4 +1,4 @@
-import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
+﻿import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 import type { ApiErrorResponse, ApiSuccessResponse, RefreshTokenResponseData } from '@/types/auth';
 import {
   clearTokens,
@@ -8,7 +8,7 @@ import {
 } from '@/utils/tokenStorage';
 
 export const API_BASE_URL =
-  process.env.NEXT_PUBLIC_API_BASE_URL || 'http://localhost:5000/api/v1/auth';
+  process.env.NEXT_PUBLIC_API_BASE_URL || 'https://small-finance-bank-system-amplemind.onrender.com/api/v1/auth';
 
 const PUBLIC_AUTH_PATHS = ['/login', '/refresh', '/forgot-password', '/reset-password'];
 
@@ -137,3 +137,4 @@ export function getApiErrorMessage(
 
   return fallback;
 }
+
