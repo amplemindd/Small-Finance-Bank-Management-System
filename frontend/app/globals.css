@@ -1,26 +1,66 @@
 @import "tailwindcss";
 
 :root {
-  --background: #ffffff;
-  --foreground: #171717;
+  /* Primitives & Semantic Tokens matching Figma Design System */
+  --bg-canvas: #f1f5f9;
+  --bg-surface: #ffffff;
+  --bg-subtle: #f8fafc;
+  --bg-brand-panel: #0b1f3a;
+  --bg-brand-panel-elevated: #123159;
+  --bg-primary: #2563eb;
+  --bg-primary-hover: #1d4ed8;
+  --bg-primary-tint: #eff6ff;
+  --bg-success-tint: #ecfdf5;
+  --bg-warning-tint: #fffbeb;
+  --bg-danger-tint: #fef2f2;
+
+  --text-primary: #0f172a;
+  --text-secondary: #475569;
+  --text-muted: #64748b;
+  --text-placeholder: #94a3b8;
+  --text-on-dark: #ffffff;
+  --text-on-dark-muted: #cbd5e1;
+  --text-brand: #2563eb;
+  --text-success: #047857;
+  --text-warning: #b45309;
+  --text-danger: #b91c1c;
+
+  --border-default: #e2e8f0;
+  --border-strong: #cbd5e1;
+  --border-focus: #2563eb;
+  --border-success: #a7f3d0;
+  --border-warning: #fde68a;
+  --border-danger: #fecaca;
+
+  --shadow-card: 0 10px 28px -4px rgba(15, 23, 42, 0.07), 0 2px 6px 0 rgba(15, 23, 42, 0.04);
+  --shadow-subtle: 0 1px 3px 0 rgba(15, 23, 42, 0.05);
+  --shadow-focus: 0 0 0 3px rgba(37, 99, 235, 0.18);
 }
 
-@theme inline {
-  --color-background: var(--background);
-  --color-foreground: var(--foreground);
-  --font-sans: var(--font-geist-sans);
-  --font-mono: var(--font-geist-mono);
-}
-
-@media (prefers-color-scheme: dark) {
-  :root {
-    --background: #0a0a0a;
-    --foreground: #ededed;
+@layer base {
+  html,
+  body {
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    font-family: var(--font-inter), -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
   }
 }
 
-body {
-  background: var(--background);
-  color: var(--foreground);
-  font-family: Arial, Helvetica, sans-serif;
+.font-mono-code {
+  font-family: var(--font-jetbrains-mono), ui-monospace, SFMono-Regular, Menlo, monospace;
+}
+
+.shadow-card {
+  box-shadow: var(--shadow-card);
+}
+
+.shadow-subtle {
+  box-shadow: var(--shadow-subtle);
+}
+
+.focus-ring:focus-within {
+  border-color: var(--border-focus);
+  box-shadow: var(--shadow-focus);
 }
