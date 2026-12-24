@@ -6,6 +6,8 @@ const authRoutes = require('./modules/auth/auth.routes');
 const permissionsRoutes = require('./modules/permissions/permissions.routes');
 const rolesRoutes = require('./modules/roles/roles.routes');
 const usersRoutes = require('./modules/users/users.routes');
+const branchRoutes = require('./modules/branches/branches.routes');
+const outletRoutes = require('./modules/outlets/outlets.routes');
 
 const app = express();
 
@@ -23,6 +25,8 @@ app.use('/api/v1/auth', authRoutes);
 app.use('/api/v1/permissions', permissionsRoutes);
 app.use('/api/v1/roles', rolesRoutes);
 app.use('/api/v1/users', usersRoutes);
+app.use('/api/v1/branches', branchRoutes);
+app.use('/api/v1/outlets', outletRoutes);
 
 // 404 Handler
 app.use((req, res) => {
