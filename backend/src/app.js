@@ -1,4 +1,4 @@
-const express = require('express');
+﻿const express = require('express');
 const cors = require('cors');
 const ApiResponse = require('./utils/apiResponse');
 
@@ -15,6 +15,14 @@ app.use(cors());
 app.use(express.json());
 app.use(express.urlencoded({ extended: true }));
 
+// Root API Route
+app.get('/', (req, res) => {
+  return ApiResponse.success(
+    res,
+    { status: 'OK' },
+    'Small Finance Bank API is running'
+  );
+});
 // Health check
 app.get('/health', (req, res) => {
   return ApiResponse.success(res, { status: 'OK' }, 'SFBMS API is running');
@@ -35,7 +43,7 @@ app.use((req, res) => {
 
 // Global Error Handler
 app.use((err, req, res, next) => {
-  console.error('❌ Error:', err.message);
+  console.error('âŒ Error:', err.message);
   const statusCode = err.statusCode || 500;
   return ApiResponse.error(res, err.message || 'Internal Server Error', statusCode);
 });
