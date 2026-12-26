@@ -8,6 +8,11 @@ const rolesRoutes = require('./modules/roles/roles.routes');
 const usersRoutes = require('./modules/users/users.routes');
 const branchRoutes = require('./modules/branches/branches.routes');
 const outletRoutes = require('./modules/outlets/outlets.routes');
+const employeeRoutes = require('./modules/employees/employees.routes');
+const departmentRoutes = require('./modules/departments/departments.routes');
+const auditRoutes = require('./modules/audit/audit.routes');
+const approvalsRoutes = require('./modules/approvals/approvals.routes');
+const systemConfigRoutes = require('./modules/system-config/systemConfig.routes');
 
 const app = express();
 
@@ -35,8 +40,15 @@ app.use('/api/v1/roles', rolesRoutes);
 app.use('/api/v1/users', usersRoutes);
 app.use('/api/v1/branches', branchRoutes);
 app.use('/api/v1/outlets', outletRoutes);
+app.use('/api/v1/employees', employeeRoutes);  
+app.use('/api/v1/departments', departmentRoutes);
+app.use('/api/v1/audit-logs', auditRoutes);
+app.use('/api/v1/approvals', approvalsRoutes);
+app.use('/api/v1/system-parameters', systemConfigRoutes);
 
 // 404 Handler
+
+
 app.use((req, res) => {
   return ApiResponse.error(res, `Route not found: ${req.originalUrl}`, 404);
 });
