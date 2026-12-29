@@ -46,7 +46,7 @@ interface AuthContextValue {
   closeLogoutDialog: () => void;
   setLogoutScope: (scope: LogoutScope) => void;
   clearNotice: () => void;
-  login: (identifier: string, password: string, rememberDevice?: boolean) => Promise<void>;
+  login: (identifier: string, password: string, rememberDevice?: boolean) => Promise<AuthUserProfile>;
   refreshProfile: () => Promise<AuthUserProfile>;
   registerUser: (payload: RegisterRequest) => Promise<RegisterResponseData>;
   requestPasswordReset: (email: string) => Promise<{ message: string; hasResetToken: boolean }>;
@@ -223,7 +223,7 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const login = useCallback(
-    async (identifier: string, password: string, rememberDevice = true) => {
+    async (identifier: string, password: string, rememberDevice = true): Promise<AuthUserProfile> => {
       const loginRes = await authService.login({
         identifier: identifier.trim(),
         password,
@@ -232,28 +232,31 @@ export function AuthProvider({ children }: { children: React.ReactNode }) {
       const { accessToken, refreshToken, user: loginUser } = loginRes.data;
       setTokens(accessToken, refreshToken, rememberDevice);
 
+      let profile: AuthUserProfile;
       try {
         const meRes = await authService.getMe();
-        setUser({
+        profile = {
           ...meRes.data,
           phone: meRes.data.phone ?? null,
           roles: meRes.data.roles ?? [],
           permissions: meRes.data.permissions ?? [],
           branchIds: meRes.data.branchIds ?? [],
-        });
+        };
       } catch {
-        setUser({
+        profile = {
           ...loginUser,
           phone: loginUser.phone ?? null,
           roles: loginUser.roles ?? [],
           permissions: loginUser.permissions ?? [],
           branchIds: loginUser.branchIds ?? [],
-        });
+        };
       }
 
+      setUser(profile);
       setIsAuthenticated(true);
       setIsAuthChecking(false);
       setNotice(null);
+      return profile;
     },
     []
   );

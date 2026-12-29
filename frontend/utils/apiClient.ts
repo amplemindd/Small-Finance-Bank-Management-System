@@ -1,4 +1,4 @@
-﻿import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
+import axios, { AxiosError, InternalAxiosRequestConfig } from 'axios';
 import type { ApiErrorResponse, ApiSuccessResponse, RefreshTokenResponseData } from '@/types/auth';
 import {
   clearTokens,
@@ -81,6 +81,20 @@ async function requestNewAccessToken(): Promise<string> {
   return newAccessToken;
 }
 
+export async function ensureFreshAccessToken(): Promise<string> {
+  if (!refreshInFlight) {
+    refreshInFlight = requestNewAccessToken().finally(() => {
+      refreshInFlight = null;
+    });
+  }
+  return refreshInFlight;
+}
+
+export function notifyAuthFailure(): void {
+  clearTokens();
+  authFailureHandler?.();
+}
+
 apiClient.interceptors.response.use(
   (response) => response,
   async (error: AxiosError<ApiErrorResponse>) => {
@@ -96,18 +110,11 @@ apiClient.interceptors.response.use(
       originalRequest._retry = true;
 
       try {
-        if (!refreshInFlight) {
-          refreshInFlight = requestNewAccessToken().finally(() => {
-            refreshInFlight = null;
-          });
-        }
-
-        const newAccessToken = await refreshInFlight;
+        const newAccessToken = await ensureFreshAccessToken();
         originalRequest.headers.Authorization = `Bearer ${newAccessToken}`;
         return apiClient(originalRequest);
       } catch (refreshError) {
-        clearTokens();
-        authFailureHandler?.();
+        notifyAuthFailure();
         return Promise.reject(refreshError);
       }
     }

@@ -3,18 +3,28 @@
 import React from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
-import { LockIcon, LogOutIcon, UserIcon } from '@/components/icons/BankingIcons';
+import { LockIcon, LogOutIcon, ShieldCheckIcon, UserIcon } from '@/components/icons/BankingIcons';
 import { BrandLogo } from '@/components/ui/BrandLogo';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/context/AuthContext';
 
 export function PortalNavbar() {
   const pathname = usePathname();
-  const { user, openLogoutDialog } = useAuth();
+  const { user, hasRole, openLogoutDialog } = useAuth();
 
   const initials = (user.username || 'US').slice(0, 2).toUpperCase();
 
   const navItems = [
+    ...(hasRole('SUPER_ADMIN')
+      ? [
+          {
+            href: '/super-admin/dashboard',
+            label: 'Super Admin',
+            icon: <ShieldCheckIcon size={16} />,
+            active: pathname.startsWith('/super-admin'),
+          },
+        ]
+      : []),
     {
       href: '/profile',
       label: 'My Profile',

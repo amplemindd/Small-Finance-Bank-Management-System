@@ -6,12 +6,16 @@ import { useAuth } from '@/context/AuthContext';
 
 export default function HomePage() {
   const router = useRouter();
-  const { isHydrated, isAuthChecking, isAuthenticated } = useAuth();
+  const { isHydrated, isAuthChecking, isAuthenticated, hasRole } = useAuth();
 
   useEffect(() => {
     if (!isHydrated || isAuthChecking) return;
-    router.replace(isAuthenticated ? '/profile' : '/login');
-  }, [isHydrated, isAuthChecking, isAuthenticated, router]);
+    if (!isAuthenticated) {
+      router.replace('/login');
+      return;
+    }
+    router.replace(hasRole('SUPER_ADMIN') ? '/super-admin/dashboard' : '/profile');
+  }, [isHydrated, isAuthChecking, isAuthenticated, hasRole, router]);
 
   return (
     <div className="flex min-h-screen items-center justify-center bg-[#F1F5F9]">

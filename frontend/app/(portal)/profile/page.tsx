@@ -5,9 +5,11 @@ import { useRouter } from 'next/navigation';
 import { ArrowRightIcon } from '@/components/icons/BankingIcons';
 import { PortalAuthGuard } from '@/components/portal/PortalAuthGuard';
 import { SessionRow } from '@/components/portal/SessionRow';
+import { CopyableId } from '@/components/rbac/super-admin/CopyableId';
 import { Badge } from '@/components/ui/Badge';
 import { Button } from '@/components/ui/Button';
 import { useAuth } from '@/context/AuthContext';
+import { formatEnumLabel, formatPermissionLabel } from '@/utils/superAdminHelpers';
 
 export default function MyProfilePage() {
   const router = useRouter();
@@ -17,7 +19,6 @@ export default function MyProfilePage() {
   const statusTone = user.status === 'ACTIVE' ? 'success' : 'danger';
 
   const scalarFields = [
-    { label: 'User ID', value: user.id },
     { label: 'Username', value: user.username },
     { label: 'Email', value: user.email },
     { label: 'Phone Number', value: user.phone ?? 'Not provided' },
@@ -36,7 +37,7 @@ export default function MyProfilePage() {
             View your account identity, assigned roles, permissions, and active devices.
           </p>
         </div>
-        <Badge tone="primary">VERIFIED ACCOUNT</Badge>
+        <Badge tone="primary">Verified Account</Badge>
       </div>
 
       {/* 2-Column Profile Layout */}
@@ -57,11 +58,15 @@ export default function MyProfilePage() {
                   <span className="truncate text-xs leading-4 text-[#475569]">{user.email}</span>
                 </div>
               </div>
-              <Badge tone={statusTone}>{user.status}</Badge>
+              <Badge tone={statusTone}>{formatEnumLabel(user.status)}</Badge>
             </div>
 
             {/* Key-Value List of /me Fields */}
             <div className="flex flex-col gap-3 rounded-lg border border-[#E2E8F0] bg-[#F8FAFC] px-[18px] py-4">
+              <div className="flex flex-wrap items-center justify-between gap-2 py-1">
+                <span className="text-xs font-medium text-[#64748B]">User ID</span>
+                <CopyableId value={user.id} prefix="USR" />
+              </div>
               {scalarFields.map((field) => (
                 <div
                   key={field.label}
@@ -76,7 +81,7 @@ export default function MyProfilePage() {
 
               <div className="flex items-center justify-between gap-2 py-1">
                 <span className="text-xs font-medium text-[#64748B]">Status</span>
-                <Badge tone={statusTone}>{user.status}</Badge>
+                <Badge tone={statusTone}>{formatEnumLabel(user.status)}</Badge>
               </div>
             </div>
           </div>
@@ -113,11 +118,11 @@ export default function MyProfilePage() {
                 {user.roles.length > 0 ? (
                   user.roles.map((role, index) => (
                     <Badge key={role} tone={index === 0 ? 'primary' : 'neutral'}>
-                      {role}
+                      {formatEnumLabel(role)}
                     </Badge>
                   ))
                 ) : (
-                  <Badge tone="neutral">NO ROLES ASSIGNED</Badge>
+                  <Badge tone="neutral">No roles assigned</Badge>
                 )}
               </div>
             </div>
@@ -132,21 +137,21 @@ export default function MyProfilePage() {
                 {user.permissions.length > 0 ? (
                   user.permissions.map((perm) => (
                     <Badge key={perm} tone="neutral">
-                      {perm}
+                      {formatPermissionLabel(perm)}
                     </Badge>
                   ))
                 ) : (
-                  <Badge tone="neutral">NO PERMISSIONS ASSIGNED</Badge>
+                  <Badge tone="neutral">No permissions assigned</Badge>
                 )}
               </div>
             </div>
           </section>
 
-          {/* Active Refresh Sessions Card */}
+          {/* Active Sessions Card */}
           <section className="shadow-card flex flex-1 flex-col gap-3 rounded-xl border border-[#E2E8F0] bg-white p-[22px]">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <h2 className="text-base font-semibold leading-6 tracking-[-0.1px] text-[#0F172A]">
-                Active Refresh Sessions ({sessions.length})
+                Active Sessions ({sessions.length})
               </h2>
               <Button
                 variant="danger-outline"

@@ -45,8 +45,10 @@ export default function LoginPage() {
     setIsSubmitting(true);
 
     try {
-      await login(identifier, password, rememberDevice);
-      router.push('/profile');
+      const loggedInUser = await login(identifier, password, rememberDevice);
+      router.push(
+        loggedInUser.roles.includes('SUPER_ADMIN') ? '/super-admin/dashboard' : '/profile'
+      );
     } catch (error) {
       setApiError(getApiErrorMessage(error, 'Invalid credentials. Please try again.'));
     } finally {
