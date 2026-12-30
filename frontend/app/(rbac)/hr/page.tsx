@@ -2,6 +2,8 @@
 
 import React, { useEffect, useState } from "react";
 
+import { HRAdminGuard } from "@/components/rbac/hr/HRAdminGuard";
+
 import { HrDashboardHeaderSection } from "@/components/rbac/hr/HrDashboardHeaderSection";
 import { HrDashboardOperationsSection } from "@/components/rbac/hr/HrDashboardOperationsSection";
 import { useAuth } from "@/hooks/useAuth";
@@ -119,8 +121,8 @@ function PanelSkeleton({ rows = 3 }: { rows?: number }) {
   );
 }
 
-export default function HRAdminDashboardPage() {
-  const { isHydrated, isAuthenticated, hasPermission } = useAuth();
+function HRAdminDashboardContent() {
+    const { isHydrated, isAuthenticated, hasPermission } = useAuth();
   const searchQuery = useHRSearch();
 
   const canViewEmployees = hasPermission("EMPLOYEE_VIEW");
@@ -532,5 +534,13 @@ export default function HRAdminDashboardPage() {
         }
       />
     </div>
+  );
+}
+
+export default function HRAdminDashboardPage() {
+  return (
+    <HRAdminGuard>
+      <HRAdminDashboardContent />
+    </HRAdminGuard>
   );
 }

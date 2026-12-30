@@ -14,19 +14,18 @@ export function HRAdminTopbar({
   onOpenDrawer,
   onSearchChange,
 }: HRAdminTopbarProps) {
+  const pathname = usePathname();
 
-const pathname = usePathname();
+  const pageTitle: string = pathname.startsWith("/hr/branch-assignments")
+    ? "HR Administration - Branch Assignments"
+    : pathname.startsWith("/hr/departments")
+      ? "Departments · Organizational Structure"
+      : pathname.startsWith("/hr/employees")
+        ? "HR Administration - Employees"
+        : pathname === "/hr"
+          ? "HR Dashboard - Overview"
+          : "HR Administration";
 
-const pageTitle: string = pathname.startsWith("/hr/branch-assignments")
-  ? "HR Administration - Branch Assignments"
-  : pathname.startsWith("/hr/departments")
-    ? "Departments · Organizational Structure"
-    : pathname.startsWith("/hr/employees")
-      ? "HR Administration - Employees"
-      : pathname === "/hr"
-        ? "HR Dashboard - Overview"
-        : "HR Administration";
-      
   const { user, openLogoutDialog } = useAuth();
   const [search, setSearch] = useState("");
   const searchRef = useRef<HTMLInputElement>(null);
@@ -74,22 +73,15 @@ const pageTitle: string = pathname.startsWith("/hr/branch-assignments")
     <header className="sticky top-0 z-30 w-full border-b border-[#E2E8F0] bg-white">
       <div className="h-[3px] w-full bg-[#0C1829]" />
 
-      <div className="flex min-h-[76px] flex-wrap items-center justify-between gap-x-5 gap-y-3 px-4 py-3 sm:px-6 lg:px-8">
-        <div className="min-w-[180px] flex-1">
-          <h1 className="text-[17px] font-bold leading-6 tracking-[-0.35px] text-[#0F172A]">
-            {pageTitle}
-          </h1>
-          <p className="mt-0.5 text-[11px] leading-4 text-[#64748B]">
-            Small Finance Bank Management System
-          </p>
-        </div>
+      <div className="flex min-h-[76px] flex-wrap items-center justify-between gap-3 px-4 py-3 sm:px-6 lg:px-8">
 
-        <div className="flex w-full flex-wrap items-center justify-start gap-2 sm:w-auto sm:justify-end">
+        {/* LEFT: Hamburger + Page Title */}
+        <div className="flex min-w-0 flex-1 items-center gap-3">
           <button
             type="button"
             onClick={onOpenDrawer}
             aria-label="Open navigation"
-            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-600 hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 xl:hidden"
+            className="inline-flex h-10 w-10 shrink-0 items-center justify-center rounded-lg border border-slate-200 text-slate-600 transition hover:bg-slate-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-blue-500 xl:hidden"
           >
             <svg
               aria-hidden="true"
@@ -105,6 +97,20 @@ const pageTitle: string = pathname.startsWith("/hr/branch-assignments")
             </svg>
           </button>
 
+          <div className="min-w-0">
+            <h1 className="text-[17px] font-bold leading-6 tracking-[-0.35px] text-[#0F172A]">
+              {pageTitle}
+            </h1>
+            <p className="mt-0.5 text-[11px] leading-4 text-[#64748B]">
+              Small Finance Bank Management System
+            </p>
+          </div>
+        </div>
+
+        {/* RIGHT: Search + Role + Logout + User */}
+        <div className="flex w-full flex-wrap items-center justify-start gap-2 sm:w-auto sm:justify-end">
+
+          {/* Search */}
           <div className="relative min-w-0 flex-1 sm:w-[260px] sm:flex-none">
             <svg
               aria-hidden="true"
@@ -147,6 +153,7 @@ const pageTitle: string = pathname.startsWith("/hr/branch-assignments")
             )}
           </div>
 
+          {/* HR Admin Role */}
           <div
             className="inline-flex h-9 shrink-0 items-center rounded-lg border border-[#BFDBFE] bg-[#EFF6FF] px-3 text-[9px] font-bold tracking-[0.045em] text-[#1D4ED8]"
             aria-label={role}
@@ -154,6 +161,7 @@ const pageTitle: string = pathname.startsWith("/hr/branch-assignments")
             {role}
           </div>
 
+          {/* Logout */}
           <button
             type="button"
             onClick={() => openLogoutDialog("current")}
@@ -178,6 +186,7 @@ const pageTitle: string = pathname.startsWith("/hr/branch-assignments")
             Logout
           </button>
 
+          {/* User Details: Desktop only */}
           <div
             className="hidden items-center gap-2 border-l border-slate-200 pl-3 xl:flex"
             aria-label={`Signed in as ${username}`}
@@ -192,6 +201,7 @@ const pageTitle: string = pathname.startsWith("/hr/branch-assignments")
               <p className="text-[10px] text-slate-500">HR Admin</p>
             </div>
           </div>
+
         </div>
       </div>
     </header>

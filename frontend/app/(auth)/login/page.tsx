@@ -45,10 +45,18 @@ export default function LoginPage() {
     setIsSubmitting(true);
 
     try {
-      const loggedInUser = await login(identifier, password, rememberDevice);
-      router.push(
-        loggedInUser.roles.includes('SUPER_ADMIN') ? '/super-admin/dashboard' : '/profile'
-      );
+     const loggedInUser = await login(identifier, password, rememberDevice);
+
+console.log('Logged-in user roles:', loggedInUser.roles);
+
+// Redirect based on role
+if (loggedInUser.roles.includes('SUPER_ADMIN')) {
+  router.push('/super-admin/dashboard');
+} else if (loggedInUser.roles.includes('HR_ADMIN')) {
+  router.push('/hr');
+} else {
+  router.push('/profile');
+}
     } catch (error) {
       setApiError(getApiErrorMessage(error, 'Invalid credentials. Please try again.'));
     } finally {

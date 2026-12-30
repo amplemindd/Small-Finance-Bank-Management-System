@@ -122,10 +122,9 @@ const navItemClasses = (isActive: boolean) =>
   ].join(" ");
 
 const navIconClasses = (isActive: boolean) =>
-  `shrink-0 transition-colors duration-150 ${
-    isActive
-      ? "text-[#60A5FA]"
-      : "text-[#94A3B8] group-hover:text-[#60A5FA]"
+  `shrink-0 transition-colors duration-150 ${isActive
+    ? "text-[#60A5FA]"
+    : "text-[#94A3B8] group-hover:text-[#60A5FA]"
   }`;
 
 function isRouteActive(pathname: string, href: string) {
@@ -153,9 +152,10 @@ export function HRAdminSidebar({
   const employeesActive = isRouteActive(pathname, "/hr/employees");
   const departmentsActive = isRouteActive(pathname, "/hr/departments");
   const branchAssignmentsActive = isRouteActive(
-  pathname,
-  "/hr/branch-assignments"
-);
+    pathname,
+    "/hr/branch-assignments"
+  );
+  const approvalsActive = isRouteActive(pathname, "/hr/approvals");
   const profileActive = isRouteActive(pathname, "/profile");
 
   return (
@@ -171,9 +171,8 @@ export function HRAdminSidebar({
 
       <aside
         aria-label="HR administration sidebar"
-        className={`fixed inset-y-0 left-0 z-50 flex h-screen w-[256px] flex-col border-r border-white/[0.07] bg-[#0B132B] text-white shadow-[8px_0_30px_rgba(2,12,27,0.16)] transition-transform duration-200 ease-out xl:translate-x-0 ${
-          isOpen ? "translate-x-0" : "-translate-x-full"
-        }`}
+        className={`fixed inset-y-0 left-0 z-50 flex h-screen w-[256px] flex-col border-r border-white/[0.07] bg-[#0B132B] text-white shadow-[8px_0_30px_rgba(2,12,27,0.16)] transition-transform duration-200 ease-out xl:translate-x-0 ${isOpen ? "translate-x-0" : "-translate-x-full"
+          }`}
       >
         {/* Branding */}
         <div className="flex h-[88px] shrink-0 items-center gap-3 border-b border-white/[0.08] px-5">
@@ -252,37 +251,68 @@ export function HRAdminSidebar({
             </Link>
 
             <Link
-  href="/hr/departments"
+              href="/hr/departments"
+              onClick={onClose}
+              aria-current={departmentsActive ? "page" : undefined}
+              className={navItemClasses(departmentsActive)}
+            >
+              {departmentsActive && (
+                <span className="absolute bottom-2 left-0 top-2 w-[3px] rounded-r-full bg-[#60A5FA]" />
+              )}
+
+              <span className={navIconClasses(departmentsActive)}>
+                <DepartmentsIcon size={18} />
+              </span>
+
+              <span className="whitespace-nowrap">Departments</span>
+            </Link>
+
+            <Link
+              href="/hr/branch-assignments"
+              onClick={onClose}
+              aria-current={branchAssignmentsActive ? "page" : undefined}
+              className={navItemClasses(branchAssignmentsActive)}
+            >
+              {branchAssignmentsActive && (
+                <span className="absolute bottom-2 left-0 top-2 w-[3px] rounded-r-full bg-[#60A5FA]" />
+              )}
+
+              <span className={navIconClasses(branchAssignmentsActive)}>
+                <BranchAssignmentsIcon size={18} />
+              </span>
+
+              <span className="whitespace-nowrap">Branch Assignments</span>
+            </Link>
+
+            <Link
+  href="/hr/approvals"
   onClick={onClose}
-  aria-current={departmentsActive ? "page" : undefined}
-  className={navItemClasses(departmentsActive)}
+  aria-current={approvalsActive ? "page" : undefined}
+  className={navItemClasses(approvalsActive)}
 >
-  {departmentsActive && (
+  {approvalsActive && (
     <span className="absolute bottom-2 left-0 top-2 w-[3px] rounded-r-full bg-[#60A5FA]" />
   )}
 
-  <span className={navIconClasses(departmentsActive)}>
-    <DepartmentsIcon size={18} />
+  <span className={navIconClasses(approvalsActive)}>
+    <svg
+      width="18"
+      height="18"
+      viewBox="0 0 24 24"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth="1.8"
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      aria-hidden="true"
+    >
+      <path d="M8 3h8l4 4v14H4V3h4Z" />
+      <path d="M14 3v5h6M8 13h8M8 17h5" />
+      <path d="m8 9 1.5 1.5L12 8" />
+    </svg>
   </span>
 
-  <span className="whitespace-nowrap">Departments</span>
-</Link>
-
-<Link
-  href="/hr/branch-assignments"
-  onClick={onClose}
-  aria-current={branchAssignmentsActive ? "page" : undefined}
-  className={navItemClasses(branchAssignmentsActive)}
->
-  {branchAssignmentsActive && (
-    <span className="absolute bottom-2 left-0 top-2 w-[3px] rounded-r-full bg-[#60A5FA]" />
-  )}
-
-  <span className={navIconClasses(branchAssignmentsActive)}>
-    <BranchAssignmentsIcon size={18} />
-  </span>
-
-  <span className="whitespace-nowrap">Branch Assignments</span>
+  <span className="whitespace-nowrap">Approvals</span>
 </Link>
 
             <Link
